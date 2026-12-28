@@ -28,7 +28,7 @@ export default function ProjectsPage() {
             </div>
 
             <p className="text-neutral-800 text-lg font-light leading-relaxed mb-6">
-              The premier student event discovery and community engagement platform at UC Riverside. Highlander Hub acts as UCR&rsquo;s centralized event registry, bringing student organizations, builders, and community leads into a single, cohesive feed.
+              A live bulletin of what&rsquo;s happening at UC Riverside. Highlander Hub reads the Instagram posts and flyers of 650+ campus accounts, works out which ones are events, and puts them all in one searchable feed.
             </p>
 
             {/* Context/Problem & Solution Details */}
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
                   The Problem
                 </strong>
                 <p>
-                  Campus event information at UC Riverside was historically fragmented across dozens of Discord servers, Instagram accounts, and private channels, making it difficult for students to discover community happenings.
+                  UCR clubs announce events on Instagram, often with the date and room printed only on the flyer. Keeping up meant following dozens of accounts and catching each post in time.
                 </p>
               </div>
 
@@ -47,18 +47,33 @@ export default function ProjectsPage() {
                   The Solution
                 </strong>
                 <p>
-                  A high-speed, intuitive event portal. Club leads and student organizers can seamlessly submit events via a streamlined `/submit` pipeline, which compiles directly into a beautiful, lightning-fast public events feed.
+                  A Python pipeline that runs every eight hours, with nothing for clubs to submit. It collects new posts, reads every flyer slide with OCR, uses Gemini to pick out the events, and publishes them to a Next.js site where students can search, filter, and save events to their calendar.
                 </p>
               </div>
 
               <div>
                 <strong className="font-medium text-neutral-800 block text-xs uppercase tracking-wider mb-1">
-                  Core Innovations
+                  Technical Highlights
                 </strong>
-                <ul className="list-inside list-disc space-y-1 mt-1 text-neutral-500">
-                  <li>Real-time dynamic feed aggregating diverse organization events</li>
-                  <li>Unified `/submit` portal prioritizing ease-of-use and UX aesthetics</li>
-                  <li>Intelligent search and tag-based filtering for frictionless discovery</li>
+                <ul className="list-outside list-disc space-y-2 mt-1 pl-4 text-neutral-500">
+                  <li>
+                    <strong className="font-medium text-neutral-700">AI that has to cite its source.</strong> For every event, Gemini must point to the caption or flyer slide it came from. Code checks the date and time against that text and rejects anything it can&rsquo;t support.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-neutral-700">A duplicate detector we trained ourselves.</strong> Clubs often post the same event more than once. A small model trained on 1,500+ labeled pairs compares titles, times, venues, and flyer images to merge repeats into one listing, with no LLM calls.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-neutral-700">Model-checked admin edits.</strong> A TLA+ model checks every way a pipeline run can overlap with up to two admin actions, so automation can&rsquo;t undo a human correction. It runs in CI on every pull request.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-neutral-700">Served from the edge.</strong> The site runs on Cloudflare Workers and caches public pages close to visitors, so repeat views load without being rendered again.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-neutral-700">A free public API.</strong> Anyone can build on the same event data as JSON, no key needed.{" "}
+                    <Link href="https://highlanderhub.app/developers" target="_blank" className="underline underline-offset-2 hover:text-black">
+                      Read the docs
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
